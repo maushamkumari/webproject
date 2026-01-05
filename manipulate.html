@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Child Node Manipulation</title>
+  <style>
+    #list {
+      margin: 20px;
+      padding: 10px;
+      border: 1px solid #333;
+    }
+    li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM Child Node Manipulation Demo</h1>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <button id="addBtn">Add Item</button>
+  <button id="removeBtn">Remove Last Item</button>
+  <button id="modifyBtn">Modify First Item</button>
+
+  <script>
+    const list = document.getElementById("list");
+    const addBtn = document.getElementById("addBtn");
+    const removeBtn = document.getElementById("removeBtn");
+    const modifyBtn = document.getElementById("modifyBtn");
+
+    addBtn.addEventListener("click", function() {
+      const newItem = document.createElement("li"); 
+      newItem.textContent = "New Item";             
+      list.appendChild(newItem);                    
+    });
+
+    
+    removeBtn.addEventListener("click", function() {
+      if (list.lastChild) {
+        list.removeChild(list.lastChild);          
+      }
+    });
+
+    
+    modifyBtn.addEventListener("click", function() {
+      if (list.firstChild) {
+        list.firstChild.textContent = "Modified Item"; 
+      }
+    });
+  </script>
+</body>
+</html>

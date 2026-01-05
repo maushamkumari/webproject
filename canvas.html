@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Canvas Drawing Demo 2</title>
+</head>
+<body>
+  <h1>Canvas Drawing Example 2</h1>
+  
+  <!-- Canvas element -->
+  <canvas id="myCanvas" width="400" height="300" style="border:1px solid #000;"></canvas>
+
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");  
+
+    // Draw a stroked rectangle
+    ctx.strokeStyle = "blue";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(30, 30, 100, 80);
+
+    // Draw a filled ellipse
+    ctx.beginPath();
+    ctx.ellipse(250, 70, 60, 40, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "purple";
+    ctx.fill();
+
+    // Draw a line
+    ctx.beginPath();
+    ctx.moveTo(50, 200);
+    ctx.lineTo(350, 200);
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Gradient fill rectangle
+    const gradient = ctx.createLinearGradient(150, 220, 350, 280);
+    gradient.addColorStop(0, "yellow");
+    gradient.addColorStop(1, "green");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(150, 220, 200, 60);
+
+    // Text with stroke
+    ctx.font = "24px Verdana";
+    ctx.strokeStyle = "black";
+    ctx.strokeText("Canvas Fun!", 140, 150);
+  </script>
+</body>
+</html>

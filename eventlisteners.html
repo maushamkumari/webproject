@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Listeners Demo</title>
+  <style>
+    #box {
+      width: 200px;
+      height: 200px;
+      background-color: lightblue;
+      margin: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <h1>Event Listener Demo</h1>
+  
+  <div id="box">Hover or Press Keys</div>
+  
+  <button id="addMouse">Add Mouse Events</button>
+  <button id="removeMouse">Remove Mouse Events</button>
+  <br><br>
+  <button id="addKeyboard">Add Keyboard Events</button>
+  <button id="removeKeyboard">Remove Keyboard Events</button>
+
+  <script>
+    const box = document.getElementById("box");
+    const addMouseBtn = document.getElementById("addMouse");
+    const removeMouseBtn = document.getElementById("removeMouse");
+    const addKeyboardBtn = document.getElementById("addKeyboard");
+    const removeKeyboardBtn = document.getElementById("removeKeyboard");
+
+    // Mouse event handlers
+    function mouseOverHandler() {
+      box.style.backgroundColor = "orange";
+      box.innerHTML = "Mouse Over!";
+    }
+
+    function mouseOutHandler() {
+      box.style.backgroundColor = "lightblue";
+      box.innerHTML = "Hover or Press Keys";
+    }
+
+    // Keyboard event handler
+    function keyPressHandler(event) {
+      box.style.backgroundColor = "lightgreen";
+      box.innerHTML = `Key Pressed: ${event.key}`;
+    }
+
+    // Add mouse events
+    addMouseBtn.addEventListener("click", function() {
+      box.addEventListener("mouseover", mouseOverHandler);
+      box.addEventListener("mouseout", mouseOutHandler);
+    });
+
+    // Remove mouse events
+    removeMouseBtn.addEventListener("click", function() {
+      box.removeEventListener("mouseover", mouseOverHandler);
+      box.removeEventListener("mouseout", mouseOutHandler);
+    });
+
+    // Add keyboard events
+    addKeyboardBtn.addEventListener("click", function() {
+      document.addEventListener("keydown", keyPressHandler);
+    });
+
+    // Remove keyboard events
+    removeKeyboardBtn.addEventListener("click", function() {
+      document.removeEventListener("keydown", keyPressHandler);
+    });
+  </script>
+</body>
+</html>

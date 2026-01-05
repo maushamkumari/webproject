@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Manipulation Demo</title>
+</head>
+<body>
+  <h1 id="title">Original Title</h1>
+  <p class="description">This is the original description.</p>
+  <button id="changeBtn">Change Content</button>
+
+  <script>
+    
+    const titleElement = document.getElementById("title");
+    const descriptionElement = document.querySelector(".description");
+    const buttonElement = document.getElementById("changeBtn");
+
+    // Add event listener to button
+    buttonElement.addEventListener("click", function() {
+      // Change content using innerHTML
+      titleElement.innerHTML = "Updated Title using getElementById";
+      descriptionElement.innerHTML = "Updated description using querySelector and innerHTML!";
+    });
+  </script>
+</body>
+</html>

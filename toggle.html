@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Show/Hide & Toggle Classes</title>
+  <style>
+    /* Default styles */
+    #message {
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #333;
+    }
+
+    /* Hidden class */
+    .hidden {
+      display: none;
+    }
+
+    /* Highlight class */
+    .highlight {
+      background-color: yellow;
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM Manipulation Demo</h1>
+  
+  <p id="message">Hello! I am a message you can show or hide.</p>
+  
+  <button id="toggleBtn">Show/Hide Message</button>
+  <button id="classBtn">Toggle Highlight Class</button>
+
+  <script>
+    // Grab elements
+    const message = document.getElementById("message");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const classBtn = document.getElementById("classBtn");
+
+    // Show/Hide functionality
+    toggleBtn.addEventListener("click", function() {
+      message.classList.toggle("hidden"); 
+    });
+
+    // Toggle CSS class dynamically
+    classBtn.addEventListener("click", function() {
+      message.classList.toggle("highlight"); 
+    });
+  </script>
+</body>
+</html>
